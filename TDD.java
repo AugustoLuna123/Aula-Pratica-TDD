@@ -4,6 +4,7 @@ public class TDD {
       t.testMultiplication();
       t.testEquality();
       t.testFrancMultiplication();
+      t.testCurrency();
       System.out.println("Todos os testes passaram!");
    }
 
@@ -27,6 +28,11 @@ public class TDD {
       assertEquals(Money.franc(15), five.times(3));
    }
 
+   public void testCurrency() {
+      assertEquals("USD", Money.dollar(1).currency());
+      assertEquals("CHF", Money.franc(1).currency());
+   }
+
    static void assertEquals(Object esperado, Object atual) {
       if (!esperado.equals(atual)) throw new AssertionError("assertEquals falhou");
    }
@@ -41,39 +47,51 @@ public class TDD {
 }
 
 class Dollar extends Money {
-   Dollar(int amount) {
-      this.amount= amount;
+   Dollar(int amount, String currency)  {
+      super(amount, currency);
    }
+
    Money times(int multiplier)  {
-      return new Dollar(amount * multiplier);
+      return Money.dollar(amount * multiplier);
    }
 }
 
 class Franc extends Money {
-   Franc(int amount) {
-      this.amount= amount;
+   Franc(int amount, String currency) {
+      super(amount, currency);
    }
+
    Money times(int multiplier)  {
-      return new Franc(amount * multiplier);
+      return Money.franc(amount * multiplier);
    }
 }
 
 abstract class Money  {
    protected int amount;
+   protected String currency;
 
    abstract Money times(int multiplier);
 
+   Money(int amount, String currency) {
+      this.amount = amount;
+      this.currency = currency;
+   }
+
    static Money dollar(int amount)  {
-      return new Dollar(amount);
+      return new Dollar(amount, "USD");
    }
 
    static Money franc(int amount) {
-      return new Franc(amount);
+      return new Franc(amount, "CHF");
    }
 
    public boolean equals(Object object)  {
       Money money = (Money) object;
       return amount == money.amount
          && getClass().equals(money.getClass());
+   }
+
+   String currency() {
+      return currency;
    }
 }
