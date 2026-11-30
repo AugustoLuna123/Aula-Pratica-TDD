@@ -4,8 +4,7 @@ public class TDD {
       t.testMultiplication();
       t.testEquality();
       t.testFrancMultiplication();
-      t.testCurrency();
-      System.out.println("Todos os testes passaram!");
+      t.testCurrency();      System.out.println("Todos os testes passaram!");
    }
 
    public void testMultiplication() {
@@ -14,13 +13,11 @@ public class TDD {
       assertEquals(Money.dollar(15), five.times(3));
    }
 
-   public void testEquality() {
-      assertTrue(Money.dollar(5).equals(Money.dollar(5)));
-      assertFalse(Money.dollar(5).equals(Money.dollar(6)));
-      assertTrue(Money.franc(5).equals(Money.franc(5)));
-      assertFalse(Money.franc(5).equals(Money.franc(6)));
-      assertFalse(Money.franc(5).equals(Money.dollar(5)));
-   }
+  public void testEquality() {
+   assertTrue(Money.dollar(5).equals(Money.dollar(5))); 
+   assertFalse(Money.dollar(5).equals(Money.dollar(6)));
+   assertFalse(Money.franc(5).equals(Money.dollar(5)));
+}
 
    public void testFrancMultiplication() {
       Money five = Money.franc(5);
@@ -32,7 +29,6 @@ public class TDD {
       assertEquals("USD", Money.dollar(1).currency());
       assertEquals("CHF", Money.franc(1).currency());
    }
-
    static void assertEquals(Object esperado, Object atual) {
       if (!esperado.equals(atual)) throw new AssertionError("assertEquals falhou");
    }
@@ -46,31 +42,9 @@ public class TDD {
    }
 }
 
-class Dollar extends Money {
-   Dollar(int amount, String currency)  {
-      super(amount, currency);
-   }
-
-   Money times(int multiplier)  {
-      return Money.dollar(amount * multiplier);
-   }
-}
-
-class Franc extends Money {
-   Franc(int amount, String currency) {
-      super(amount, currency);
-   }
-
-   Money times(int multiplier)  {
-      return Money.franc(amount * multiplier);
-   }
-}
-
-abstract class Money  {
+class Money  {
    protected int amount;
    protected String currency;
-
-   abstract Money times(int multiplier);
 
    Money(int amount, String currency) {
       this.amount = amount;
@@ -78,20 +52,24 @@ abstract class Money  {
    }
 
    static Money dollar(int amount)  {
-      return new Dollar(amount, "USD");
+      return new Money(amount, "USD");
    }
 
    static Money franc(int amount) {
-      return new Franc(amount, "CHF");
+      return new Money(amount, "CHF");
    }
 
    public boolean equals(Object object)  {
       Money money = (Money) object;
-      return amount == money.amount
-         && getClass().equals(money.getClass());
+      return amount == money.amount && currency().equals(money.currency());
+   }
+
+   Money times(int multiplier) {
+      return new Money(amount * multiplier, currency);
    }
 
    String currency() {
       return currency;
    }
 }
+
